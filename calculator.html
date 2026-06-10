@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Calculator - Agbaje Ahmad | Honeyland College</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh; color: #1a1a2e;
+        }
+
+        nav {
+            background: rgba(255,255,255,0.95);
+            padding: 0; position: sticky; top: 0;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 4px 30px rgba(0,0,0,0.1); z-index: 100;
+        }
+        nav .nav-inner {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 30px;
+        }
+        nav .logo {
+            font-size: 1.4rem; font-weight: 800;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        nav ul { list-style: none; display: flex; gap: 10px; }
+        nav a {
+            color: #555; text-decoration: none; font-weight: 500;
+            padding: 10px 22px; border-radius: 25px;
+            transition: all 0.3s ease; font-size: 0.95rem;
+        }
+        nav a:hover, nav a.active {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            color: white; box-shadow: 0 4px 15px rgba(102,126,234,0.4);
+        }
+
+        .container {
+            max-width: 1000px; margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .page-title {
+            text-align: center; padding: 30px 20px;
+        }
+        .page-title h1 {
+            font-size: 2.2rem; font-weight: 800; color: white;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+        .page-title p { color: rgba(255,255,255,0.85); margin-top: 8px; }
+
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 20px;
+        }
+        @media (max-width: 800px) {
+            .main-layout { grid-template-columns: 1fr; }
+        }
+
+        /* Calculator Pad */
+        .calc-pad-section {
+            background: rgba(255,255,255,0.95);
+            border-radius: 24px; padding: 25px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
+        .calc-pad-section h3 {
+            color: #764ba2; margin-bottom: 15px;
+            display: flex; align-items: center; gap: 8px;
+            font-size: 1.1rem;
+        }
+        .display {
+            background: linear-gradient(135deg, #1a1a2e, #2d2d44);
+            border-radius: 16px; padding: 20px;
+            margin-bottom: 15px;
+            min-height: 80px;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: flex-end;
+            box-shadow: inset 0 4px 15px rgba(0,0,0,0.3);
+        }
+        .display .expr {
+            color: #888; font-size: 0.9rem;
+            word-break: break-all; text-align: right;
+            min-height: 20px;
+        }
+        .display .result {
+            color: #4ecdc4; font-size: 2rem; font-weight: 700;
+            word-break: break-all; text-align: right;
+        }
+        .pad-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+        .pad-btn {
+            padding: 18px; border: none; border-radius: 14px;
+            font-size: 1.2rem; font-weight: 600; cursor: pointer;
+            transition: all 0.2s; font-family: 'Poppins', sans-serif;
+        }
+        .pad-btn:hover { transform: scale(1.05); }
+        .pad-btn:active { transform: scale(0.95); }
+        .btn-num {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            color: #1a1a2e; box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+        .btn-num:hover { background: linear-gradient(135deg, #e9ecef, #dee2e6); }
+        .btn-op {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white; box-shadow: 0 4px 15px rgba(102,126,234,0.3);
+        }
+        .btn-op:hover { box-shadow: 0 6px 20px rgba(102,126,234,0.5); }
+        .btn-clear {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a5a);
+            color: white; box-shadow: 0 4px 15px rgba(255,107,107,0.3);
+        }
+        .btn-clear:hover { box-shadow: 0 6px 20px rgba(255,107,107,0.5); }
+        .btn-eq {
+            background: linear-gradient(135deg, #4ecdc4, #44a08d);
+            color: white; box-shadow: 0 4px 15px rgba(78,205,196,0.3);
+            grid-column: span 2;
+        }
+        .btn-eq:hover { box-shadow: 0 6px 20px rgba(78,205,196,0.5); }
+        .btn-zero { grid-column: span 2; }
+
+        /* Chatbot Section */
+        .chatbot-section {
+            background: rgba(255,255,255,0.95);
+            border-radius: 24px; padding: 25px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            display: flex; flex-direction: column;
+            height: 100%; min-height: 500px;
+        }
+        .chatbot-section h3 {
+            color: #764ba2; margin-bottom: 15px;
+            display: flex; align-items: center; gap: 8px;
+            font-size: 1.1rem;
+        }
+        .chat-messages {
+            flex: 1;
+            background: linear-gradient(180deg, #f8f9fa, #ffffff);
+            border-radius: 16px; padding: 15px;
+            overflow-y: auto; max-height: 400px;
+            margin-bottom: 15px;
+            border: 2px solid #e9ecef;
+        }
+        .msg {
+            margin-bottom: 12px;
+            animation: slideIn 0.3s ease;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .msg-user {
+            text-align: right;
+        }
+        .msg-user .bubble {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white; padding: 10px 16px;
+            border-radius: 18px 18px 4px 18px;
+            max-width: 85%; font-size: 0.95rem;
+            word-break: break-word;
+        }
+        .msg-bot {
+            text-align: left;
+        }
+        .msg-bot .bubble {
+            display: inline-block;
+            background: white;
+            color: #1a1a2e; padding: 12px 16px;
+            border-radius: 18px 18px 18px 4px;
+            max-width: 85%; font-size: 0.95rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            word-break: break-word;
+        }
+        .msg-bot .bubble .ans {
+            color: #4ecdc4; font-weight: 700; font-size: 1.3rem;
+            margin: 5px 0;
+        }
+        .msg-bot .bubble .explain {
+            color: #888; font-size: 0.85rem;
+            border-top: 1px solid #eee;
+            margin-top: 8px; padding-top: 8px;
+            white-space: pre-wrap;
+        }
+        .typing {
+            display: inline-flex; gap: 4px; padding: 12px 16px;
+            background: white; border-radius: 18px 18px 18px 4px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+        .typing span {
+            width: 8px; height: 8px; background: #667eea;
+            border-radius: 50%; animation: bounce 1.4s infinite ease-in-out both;
+        }
+        .typing span:nth-child(1) { animation-delay: -0.32s; }
+        .typing span:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+
+        .chat-input-area {
+            display: flex; gap: 10px;
+        }
+        .chat-input {
+            flex: 1;
+            padding: 14px 18px;
+            border: 2px solid #e9ecef;
+            border-radius: 16px;
+            font-size: 0.95rem;
+            font-family: 'Poppins', sans-serif;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        .chat-input:focus { border-color: #667eea; }
+        .chat-send {
+            padding: 14px 22px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white; border: none; border-radius: 16px;
+            font-weight: 600; cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s;
+        }
+        .chat-send:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(102,126,234,0.4);
+        }
+        .chat-send:disabled {
+            opacity: 0.6; cursor: not-allowed; transform: none;
+        }
+
+        /* Examples */
+        .examples-section {
+            margin-top: 30px;
+            background: rgba(255,255,255,0.95);
+            border-radius: 24px; padding: 25px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
+        .examples-section h3 {
+            color: #764ba2; margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        .example-chips {
+            display: flex; flex-wrap: wrap; gap: 10px;
+        }
+        .chip {
+            background: linear-gradient(135deg, #667eea15, #764ba215);
+            border: 2px solid #667eea30;
+            color: #764ba2; padding: 8px 16px;
+            border-radius: 20px; font-size: 0.9rem;
+            cursor: pointer; font-weight: 500;
+            transition: all 0.3s;
+        }
+        .chip:hover {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white; border-color: transparent;
+            transform: translateY(-2px);
+        }
+
+        footer {
+            text-align: center; padding: 40px;
+            color: rgba(255,255,255,0.8); margin-top: 40px;
+            font-size: 0.9rem;
+        }
+        footer strong { color: #ffe66d; }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <nav>
+        <div class="nav-inner">
+            <div class="logo">ICT Day '26</div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="calculator.html" class="active">Calculator</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-title">
+            <h1>AI Smart Calculator</h1>
+            <p>Use the number pad or chat with the AI bot to solve any math problem</p>
+        </div>
+
+        <div class="main-layout">
+            <!-- Number Pad Calculator -->
+            <div class="calc-pad-section">
+                <h3>🔢 Number Pad</h3>
+                <div class="display">
+                    <div class="expr" id="padExpr"></div>
+                    <div class="result" id="padResult">0</div>
+                </div>
+                <div class="pad-grid">
+                    <button class="pad-btn btn-clear" onclick="padClear()">AC</button>
+                    <button class="pad-btn btn-op" onclick="padAppend('(')">(</button>
+                    <button class="pad-btn btn-op" onclick="padAppend(')')">)</button>
+                    <button class="pad-btn btn-op" onclick="padAppend('/')">÷</button>
+
+                    <button class="pad-btn btn-num" onclick="padAppend('7')">7</button>
+                    <button class="pad-btn btn-num" onclick="padAppend('8')">8</button>
+                    <button class="pad-btn btn-num" onclick="padAppend('9')">9</button>
+                    <button class="pad-btn btn-op" onclick="padAppend('*')">×</button>
+
+                    <button class="pad-btn btn-num" onclick="padAppend('4')">4</button>
+                    <button class="pad-btn btn-num" onclick="padAppend('5')">5</button>
+                    <button class="pad-btn btn-num" onclick="padAppend('6')">6</button>
+                    <button class="pad-btn btn-op" onclick="padAppend('-')">−</button>
+
+                    <button class="pad-btn btn-num" onclick="padAppend('1')">1</button>
+                    <button class="pad-btn btn-num" onclick="padAppend('2')">2</button>
+                    <button class="pad-btn btn-num" onclick="padAppend('3')">3</button>
+                    <button class="pad-btn btn-op" onclick="padAppend('+')">+</button>
+
+                    <button class="pad-btn btn-num btn-zero" onclick="padAppend('0')">0</button>
+                    <button class="pad-btn btn-num" onclick="padAppend('.')">.</button>
+                    <button class="pad-btn btn-eq" onclick="padSolve()">=</button>
+                </div>
+            </div>
+
+            <!-- AI Chatbot -->
+            <div class="chatbot-section">
+                <h3>🤖 AI Math Bot</h3>
+                <div class="chat-messages" id="chatMessages">
+                    <div class="msg msg-bot">
+                        <div class="bubble">
+                            Hello! I'm your AI math assistant. Ask me anything — word problems, equations, calculus, fractions, and more!
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" class="chat-input" id="chatInput"
+                        placeholder="Type a math question..."
+                        onkeypress="if(event.key==='Enter') sendChat()">
+                    <button class="chat-send" id="chatSendBtn" onclick="sendChat()">Send</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="examples-section">
+            <h3> Try These Examples (click to use):</h3>
+            <div class="example-chips">
+                <span class="chip" onclick="setChat('Ade is 5 years old now. How old will he be in 10 years?')">Age Problem</span>
+                <span class="chip" onclick="setChat('What is 25 percent of 200?')">Percentage</span>
+                <span class="chip" onclick="setChat('A car travels 60km per hour. How far in 3 hours?')">Distance</span>
+                <span class="chip" onclick="setChat('I have 50 apples and give away 12. How many left?')">Subtraction</span>
+                <span class="chip" onclick="setChat('What is 7 times 8?')">Multiplication</span>
+                <span class="chip" onclick="setChat('Divide 100 by 4')">Division</span>
+                <span class="chip" onclick="setChat('Add 15 and 27')">Addition</span>
+                <span class="chip" onclick="setChat('If a pen costs 50 naira, how much for 6 pens?')">Cost</span>
+                <span class="chip" onclick="setChat('What is 15 squared?')">Square</span>
+                <span class="chip" onclick="setChat('sqrt(144) + 5^2')">Expression</span>
+                <span class="chip" onclick="setChat('Solve 2x + 5 = 15')">Algebra</span>
+                <span class="chip" onclick="setChat('derivative of x^2 + 3x')">Calculus</span>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Created by <strong>Agbaje Ahmad</strong> | Honeyland College | ICT Day 2026</p>
+    </footer>
+
+    <script>
+        let padExpression = '';
+
+        function padAppend(val) {
+            padExpression += val;
+            updatePadDisplay();
+        }
+
+        function padClear() {
+            padExpression = '';
+            document.getElementById('padResult').textContent = '0';
+            updatePadDisplay();
+        }
+
+        function updatePadDisplay() {
+            document.getElementById('padExpr').textContent = padExpression || ' ';
+        }
+
+        async function padSolve() {
+            if (!padExpression.trim()) return;
+            try {
+                const result = math.evaluate(padExpression);
+                document.getElementById('padResult').textContent = formatResult(result);
+                padExpression = String(result);
+                updatePadDisplay();
+            } catch(e) {
+                document.getElementById('padResult').textContent = 'Error';
+            }
+        }
+
+        function setChat(text) {
+            document.getElementById('chatInput').value = text;
+            document.getElementById('chatInput').focus();
+            sendChat();
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = String(str);
+            return div.innerHTML;
+        }
+
+        function addMessage(html, isUser) {
+            const container = document.getElementById('chatMessages');
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'msg ' + (isUser ? 'msg-user' : 'msg-bot');
+            msgDiv.innerHTML = '<div class="bubble">' + html + '</div>';
+            container.appendChild(msgDiv);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function showTyping() {
+            const container = document.getElementById('chatMessages');
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'msg msg-bot';
+            typingDiv.id = 'typingIndicator';
+            typingDiv.innerHTML = '<div class="bubble"><div class="typing"><span></span><span></span><span></span></div></div>';
+            container.appendChild(typingDiv);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function hideTyping() {
+            const el = document.getElementById('typingIndicator');
+            if (el) el.remove();
+        }
+
+        async function sendChat() {
+            const input = document.getElementById('chatInput');
+            const sendBtn = document.getElementById('chatSendBtn');
+            const text = input.value.trim();
+            if (!text) return;
+
+            addMessage(escapeHtml(text), true);
+            input.value = '';
+            sendBtn.disabled = true;
+            showTyping();
+
+            const result = await solveWithAI(text);
+            hideTyping();
+
+            const botHtml = '<div class="ans">' + escapeHtml(result.answer) + '</div>' +
+                (result.explanation ? '<div class="explain">' + escapeHtml(result.explanation) + '</div>' : '');
+            addMessage(botHtml, false);
+            sendBtn.disabled = false;
+            input.focus();
+        }
+
+        async function solveWithAI(text) {
+            try {
+                const response = await fetch("https://api.anthropic.com/v1/messages", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        model: "claude-sonnet-4-20250514",
+                        max_tokens: 1000,
+                        system: "You are a friendly math tutor inside a calculator app for secondary school students. " +
+                                "You will be given a math problem (which may be a plain expression, a word problem, an equation, " +
+                                "a percentage question, or a calculus question). " +
+                                "Work through the reasoning carefully and set up the problem, but DO NOT do the final " +
+                                "arithmetic yourself - instead provide a single math.js-compatible expression that, " +
+                                "when evaluated, produces the final numeric answer. " +
+                                "Use standard operators (+ - * / ^), parentheses, and functions like sqrt(), sin(), " +
+                                "log(), etc. Do not use variable names in the expression - only numbers and operators. " +
+                                "If the problem has no single numeric final answer (e.g. it asks to simplify an algebraic " +
+                                "expression, find a derivative, solve for a variable symbolically, or state a definition), " +
+                                "set \"expression\" to an empty string and put the final answer directly in \"answer\" instead. " +
+                                "Respond ONLY with a raw JSON object, with no markdown formatting and no code fences, " +
+                                "in exactly this shape: {\"expression\": \"<math.js expression for the final answer, or empty string>\", " +
+                                "\"answer\": \"<final answer to use ONLY if expression is empty, e.g. a simplified expression, " +
+                                "equation solution, or short text answer>\", " +
+                                "\"unit\": \"<optional short unit or label to append after the computed number, e.g. 'hours', '%', 'km', or empty string>\", " +
+                                "\"explanation\": \"<a short, clear, step-by-step explanation in 2-4 sentences, suitable for a student, " +
+                                "showing how the expression was set up>\"}. " +
+                                "Do not include any text outside of this JSON object.",
+                        messages: [
+                            { role: "user", content: text }
+                        ]
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+
+                const data = await response.json();
+                const raw = (data.content || [])
+                    .map(block => block.text || "")
+                    .join("")
+                    .trim();
+
+                const clean = raw.replace(/```json|```/g, "").trim();
+                const parsed = JSON.parse(clean);
+
+                let answer;
+                const expr = (parsed.expression || "").trim();
+
+                if (expr) {
+                    try {
+                        const computed = math.evaluate(expr);
+                        const unit = (parsed.unit || "").trim();
+                        answer = formatResult(computed) + (unit ? " " + unit : "");
+                    } catch (evalErr) {
+                        console.error("Expression eval failed:", expr, evalErr);
+                        answer = parsed.answer || "Could not compute";
+                    }
+                } else {
+                    answer = parsed.answer ?? "No answer";
+                }
+
+                return {
+                    answer: answer,
+                    explanation: parsed.explanation ?? ""
+                };
+            } catch (error) {
+                console.error(error);
+                return {
+                    answer: "Hmm, I couldn't solve that 😕",
+                    explanation: "Please try rephrasing your question, or use the number pad on the left for direct calculations."
+                };
+            }
+        }
+
+        function formatResult(val) {
+            if (typeof val === 'number') {
+                if (Number.isInteger(val)) return val;
+                if (Math.abs(val) < 0.0001 || Math.abs(val) > 1000000) return val.toExponential(4);
+                return parseFloat(val.toFixed(6)).toString();
+            }
+            return String(val);
+        }
+    </script>
+</body>
+</html>

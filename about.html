@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Agbaje Ahmad | Honeyland College</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh; color: #1a1a2e;
+        }
+
+        nav {
+            background: rgba(255,255,255,0.95);
+            padding: 0; position: sticky; top: 0;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 4px 30px rgba(0,0,0,0.1); z-index: 100;
+        }
+        nav .nav-inner {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 30px;
+        }
+        nav .logo {
+            font-size: 1.4rem; font-weight: 800;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        nav ul { list-style: none; display: flex; gap: 10px; }
+        nav a {
+            color: #555; text-decoration: none; font-weight: 500;
+            padding: 10px 22px; border-radius: 25px;
+            transition: all 0.3s ease; font-size: 0.95rem;
+        }
+        nav a:hover, nav a.active {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            color: white; box-shadow: 0 4px 15px rgba(102,126,234,0.4);
+        }
+
+        .container {
+            max-width: 900px; margin: 0 auto;
+            padding: 50px 25px;
+        }
+
+        .page-header {
+            text-align: center; padding: 50px 20px;
+        }
+        .page-header h1 {
+            font-size: 2.8rem; font-weight: 800; color: white;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+        .page-header p {
+            color: rgba(255,255,255,0.9); margin-top: 10px; font-size: 1.1rem;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 24px; padding: 35px;
+            margin: 25px 0;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            border-left: 5px solid #667eea;
+        }
+        .card h2 {
+            color: #764ba2; margin-bottom: 15px; font-size: 1.4rem;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .card p, .card li {
+            color: #555; line-height: 1.8; font-size: 0.98rem;
+        }
+        .card ul { margin-left: 25px; margin-top: 10px; }
+        .card li { margin-bottom: 10px; }
+        .highlight { color: #ff6b6b; font-weight: 600; }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px; margin-top: 20px;
+        }
+        .tech-item {
+            background: linear-gradient(135deg, #667eea15, #764ba215);
+            border: 2px solid #667eea30;
+            border-radius: 16px; padding: 20px;
+            text-align: center; transition: all 0.3s;
+        }
+        .tech-item:hover {
+            transform: translateY(-5px);
+            border-color: #667eea;
+            box-shadow: 0 8px 25px rgba(102,126,234,0.2);
+        }
+        .tech-item .tech-name {
+            color: #764ba2; font-weight: 700; font-size: 1rem;
+        }
+        .tech-item .tech-desc {
+            color: #888; font-size: 0.85rem; margin-top: 5px;
+        }
+
+        .example-box {
+            background: linear-gradient(135deg, #ff6b6b10, #feca5710);
+            border-radius: 16px; padding: 20px;
+            margin: 15px 0;
+            border: 2px dashed #ff6b6b40;
+        }
+        .example-box .q { color: #555; font-weight: 500; }
+        .example-box .a { color: #4ecdc4; font-weight: 700; font-size: 1.1rem; }
+
+        footer {
+            text-align: center; padding: 40px;
+            color: rgba(255,255,255,0.8); margin-top: 40px;
+            font-size: 0.9rem;
+        }
+        footer strong { color: #ffe66d; }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <nav>
+        <div class="nav-inner">
+            <div class="logo">ICT Day '26</div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="calculator.html">Calculator</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>About the Calculator</h1>
+            <p>How AI makes math solving accurate and fun</p>
+        </div>
+
+        <div class="card">
+            <h2> Why This Calculator is Different</h2>
+            <p>Most online calculators use simple regex pattern matching which gives <span class="highlight">wrong answers</span> for complex problems. This calculator uses the <span class="highlight">real math.js engine</span> — the same powerful math library trusted by engineers and scientists worldwide.</p>
+            <br>
+            <p>It can handle: algebra, calculus, fractions, matrices, complex numbers, unit conversions, and more — all with <span class="highlight">step-by-step explanations</span>.</p>
+        </div>
+
+        <div class="card">
+            <h2> Word Problems It Can Solve</h2>
+            <div class="example-box">
+                <span class="q">"Ade is 5 years old now. How old will he be in 10 years?"</span>
+                <br><span class="a">→ 15 years old</span>
+            </div>
+            <div class="example-box">
+                <span class="q">"What is 25% of 200?"</span>
+                <br><span class="a">→ 50</span>
+            </div>
+            <div class="example-box">
+                <span class="q">"A car travels 60km/h. How far in 3 hours?"</span>
+                <br><span class="a">→ 180 km</span>
+            </div>
+            <div class="example-box">
+                <span class="q">"Solve: 2x + 5 = 15"</span>
+                <br><span class="a">→ x = 5</span>
+            </div>
+            <div class="example-box">
+                <span class="q">"What is the derivative of x^2 + 3x?"</span>
+                <br><span class="a">→ 2x + 3</span>
+            </div>
+            <div class="example-box">
+                <span class="q">"sqrt(144) + 5^2"</span>
+                <br><span class="a">→ 37</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2> How It Works</h2>
+            <ul>
+                <li><span class="highlight">Step 1:</span> You type a question or tap numbers on the pad</li>
+                <li><span class="highlight">Step 2:</span> The AI parser detects the math problem type</li>
+                <li><span class="highlight">Step 3:</span> For simple expressions, math.js evaluates instantly</li>
+                <li><span class="highlight">Step 4:</span> For word problems, the AI extracts numbers and logic</li>
+                <li><span class="highlight">Step 5:</span> Results are shown with clear explanations</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2> Technologies Used</h2>
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <div class="tech-name">HTML5</div>
+                    <div class="tech-desc">Page Structure</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-name">CSS3</div>
+                    <div class="tech-desc">Animations & Design</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-name">JavaScript</div>
+                    <div class="tech-desc">Logic & Interactivity</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-name">math.js</div>
+                    <div class="tech-desc">Real Math Engine</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-name">mathjs API</div>
+                    <div class="tech-desc">Cloud Calculation</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-name">AI Parser</div>
+                    <div class="tech-desc">Word Problem Logic</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2> About the Developer</h2>
+            <p>This project was built by <span class="highlight">Agbaje Ahmad</span>, a student of <span class="highlight">Honeyland College</span>, for the school's annual <span class="highlight">ICT Day</span> celebration. The goal was to create something that actually works — not just looks good — by integrating real mathematical engines instead of fake pattern matching.</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>Created by <strong>Agbaje Ahmad</strong> | Honeyland College | ICT Day 2026</p>
+    </footer>
+</body>
+</html>
